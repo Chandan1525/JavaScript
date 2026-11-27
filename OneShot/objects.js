@@ -49,6 +49,6 @@ const course = {
 }
 
 console.log(course.courseInstructor);
-const {courseInstructor:tutor} = course;
+const {courseInstructor:tutor} = course; // deconstructor
 
 console.log(tutor);
