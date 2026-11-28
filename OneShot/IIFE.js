@@ -10,8 +10,3 @@
     console.log(`Hello ${userName}`);
 })("Chandan");
 
-
-let arr = ['hello','hii','bye'];
-for(let i=0 ; i< arr.length; i++){
-    console.log(arr[i]);
-}
