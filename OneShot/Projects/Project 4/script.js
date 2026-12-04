@@ -23,7 +23,7 @@ if(playGame){
 }
 
 const validateGuess = (guess)=>{
-    if(isNan(guess)){
+    if(isNaN(guess)){
         alert("Please enter a valid number");
     }
     else if(guess<1){
@@ -60,7 +60,7 @@ const checkGuess = (guess)=>{
 }
 const displayGuess = (guess)=>{
     userInput.value=' ';
-    guessSlot.innerHTML += `${guess}`
+    guessSlot.innerHTML += `${guess}, `
     numGuess++;
     remaining.innerHTML = `${11-numGuess}`
 }
