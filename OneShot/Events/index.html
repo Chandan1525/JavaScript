@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <h2>Amazing Images</h2>
+    <div>
+        <ul id="images">
+            <li>
+                <img width="200px" id="car" src="https://i.pinimg.com/736x/9b/98/67/9b98670d2d27245f708639dcefae3e64.jpg"" alt="car">
+            </li>
+            <li>
+                <img width="200px" id="gangster" src="https://i.pinimg.com/736x/54/42/7f/54427fc2cca91fd35fbac4e2a1a23ec4.jpg" alt="Gangster">
+            </li>
+            <li>
+                <img width="200px" id="GTA" src="https://i.pinimg.com/736x/0e/ff/bd/0effbd7eb6e23562dad52a6d32ae739e.jpg" alt="GTA">
+            </li>
+            <li>
+                <img width="200px" id="Dog" src="https://i.pinimg.com/736x/ab/18/05/ab180593266579d4e7c894793b57586b.jpg" alt="Dog">
+            </li>
+            <li>
+                <img width="200px" id="Bear" src="https://i.pinimg.com/1200x/da/8c/04/da8c04fa4c4a1b7dfdedafd7aae19aa4.jpg" alt="Bear">
+            </li>
+            <li>
+                <a style="color: beige;" href="https://google.com" id="google">Google</a>
+            </li>
+        </ul>
+    </div>
+</body>
+<script>
+    // document.getElementById('GTA').onclick = ()=>{ // older approach
+    //     alert("GTA 6"); 
+    // }
+
+    document.getElementById('GTA').addEventListener('click',(e)=>{
+        // alert("GTA 6"),false;
+        console.log(e),false;
+        e.stopPropagation(); // used to stop propogation
+    })
+
+    //type, timestamp, defaultPrevented
+    //target, toElement, srcElement, currentTarget,
+    // clientX, clientY, screenX, screenY
+    //altkey, ctrlkey, shiftkey, keyCode
+
+    // EVENT PROPOGATION {True or False}
+
+    document.getElementById('Dog').addEventListener('click',(e)=>{
+        console.log("Clicked inside the ul"), false; // false is bubbling down -> bottom to up
+    })
+    document.getElementById('GTA').addEventListener('click',(e)=>{
+        console.log("Clicked inside the ul"), true; // true capturing mode top -> bottom 
+    })
+
+    document.getElementById('google').addEventListener('click',(e)=>{
+        console.log("Google clicked")
+        e.preventDefault(); // used to prevent going to that herf value 
+    },false)
+
+
+    document.querySelector('#images').addEventListener('click', (e)=>{
+        console.log(e.target.tagName);  // tag name is used to give the tag like IMG , LI
+        if(e.target.tagName === 'IMG'){
+            console.log(e.target.id);
+            let removeIt = e.target.parentNode
+            removeIt.remove(); //remove used to remove the image if clicked 
+        }
+})
+
+</script>
+</html>

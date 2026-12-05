@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Async</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <h1>Learning Async</h1>
+    <button id="stop">Stop</button>
+</body>
+    <script>
+        const sayChandan = ()=>{
+            console.log("Chandan");
+        }
+
+        const bestJS = ()=>{
+            const changeHeading = document.querySelector('h1');
+            changeHeading.innerHTML = 'Best language is Javascript';
+        }
+
+        setTimeout(sayChandan,2000);
+        const change = setTimeout(bestJS,2000);
+        document.querySelector('#stop').addEventListener('click',()=>{
+            clearTimeout(change); // clear timeout is used to stop the set timeout to change anything 
+            console.log("STOPPED");
+        })
+    </script>
+</html> 

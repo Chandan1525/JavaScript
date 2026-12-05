@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Stop Interval</title>
+</head>
+<body style="background-color: #212121; color: yellow;">
+    <h1>Start Stop Interval</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    let setInt;
+
+    document.querySelector('#start').addEventListener('click',(e)=>{
+        const sayName = ()=>{
+            console.log("Chandan");
+        }
+
+        if (!setInt) {
+            setInt = setInterval(sayName,1000);
+        }
+    })
+
+    document.querySelector('#stop').addEventListener('click',(e)=>{
+        clearInterval(setInt);
+        setInt = null;
+    })
+</script>
+</html>
